@@ -13,7 +13,7 @@ header.open .menuPanel{opacity:1;pointer-events:auto;transform:none}
 .menuPanel a{display:block;padding:11px 22px;font-size:14px;letter-spacing:.14em;text-transform:uppercase}
 .menuPanel a:hover{background:#f7f2ec}
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#111}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:center 18%;animation:heroIn 2.4s ease both}
+.hero video{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
 @keyframes heroIn{from{opacity:.4;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
 .hero .cap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.45);padding:20px}
 .hero .cap p{letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;font-size:11px;animation:up 1.4s .3s ease both}
@@ -33,7 +33,7 @@ section{padding:64px 20px 10px;max-width:1240px;margin:auto}
 .card .ph img.b{position:absolute;inset:0;opacity:0}
 .card:hover .ph img.b{opacity:1}
 .card h3{font-weight:400;font-size:16px;margin:12px 0 2px}
-.card .price{color:#6d655c;font-size:15px}
+.card .price{color:#6d655c;font-size:15px}.card .meta{color:#9a7b4f;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1240px;margin:auto;padding:50px 20px 6px}
 .cols a{position:relative;aspect-ratio:3/4;overflow:hidden;background:#111}
 .cols img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
