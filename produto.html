@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produto — ÉBANO</title><link rel="stylesheet" href="style.css?v=ebano4"></head><body>
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Produto — ÉBANO</title><link rel="stylesheet" href="style.css?v=ebano5"></head><body>
 <header><button class="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><div class="logo"><a href="index.html">ÉBANO</a></div><span></span><nav class="menuPanel"><a href="index.html#liso">Liso</a><a href="index.html#ondulado">Ondulado</a><a href="index.html#cacheado">Cacheado</a><a href="index.html#proteses">Próteses</a><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header><main class="wrap" style="max-width:1180px"><div class="prod"><div><img class="main" id="foto" alt=""><img class="main" id="foto2" alt="" style="margin-top:10px"></div>
 <div><p id="cat" style="letter-spacing:.2em;text-transform:uppercase;font-size:11px"></p><h1 id="nome" style="font-family:Georgia,serif;font-weight:400;font-size:34px"></h1><p id="preco" style="font-size:20px"></p>
 <p id="desc"></p><label>Comprimento</label><div class="sizes" id="sizes"></div>
@@ -7,11 +7,15 @@
 <div class="line"><span>Entrega</span><b>Todo o país</b></div><div class="line"><span>Pagamento</span><b>M-Pesa e e-Mola</b></div>
 <div class="line"><span>Garantia</span><b>Troca sem uso</b></div></div></div>
 <h2 style="margin:56px 0 20px">Também pode gostar</h2><div class="shelf" id="rel"></div></main><footer><div><div class="logo" style="font-size:26px">ÉBANO</div><p>Cabelo humano virgem, próteses orelha a orelha e mechas premium.</p></div><div><b>Loja</b><a href="index.html#liso">Liso</a><a href="index.html#ondulado">Ondulado</a><a href="index.html#cacheado">Cacheado</a><a href="index.html#proteses">Próteses</a></div><div><b>Ajuda</b><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div></footer>
-<script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="imagens.js"></script><script src="produtos.js"></script><script src="supabase.js"></script><script src="app.js?v=ebano4"></script><script>
-let id=+new URLSearchParams(location.search).get('id')||1;let p=window.produtos.find(x=>x.id===id)||window.produtos[0];let tam=p.tam||'22″';
-foto.src=p.img;foto2.src=p.img2;nome.textContent=p.nome;cat.textContent=p.cat;preco.textContent=fmt(p.preco);material.textContent=p.material;
+<script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="imagens.js"></script><script src="produtos.js?v=ebano5"></script><script src="supabase.js?v=ebano5"></script><script src="app.js?v=ebano5"></script><script>
+let id=+new URLSearchParams(location.search).get('id');let p=window.produtos.find(x=>x.id===id);
+if(!p){document.querySelector('.prod').innerHTML='<div><h1 style="font-family:Georgia,serif;font-weight:400">Peça não encontrada</h1><p>Esta peça já não está disponível.</p><p style="margin-top:20px"><a class="btn" href="index.html#liso">Ver a coleção</a></p></div>';rel.innerHTML=window.produtos.slice(0,8).map(card).join('');}
+else{let tam=p.tam||'22″';document.title=p.nome+' — ÉBANO';
+foto.src=p.img;foto.alt=p.nome;foto2.src=p.img2;foto2.alt=p.nome+' — outra vista';nome.textContent=p.nome;cat.textContent=p.cat;preco.textContent=fmt(p.preco);material.textContent=p.material;
 desc.textContent=p.nome+' — '+p.tam+', densidade '+p.densidade+'. '+p.material+'. Pode ser pintado, alisado e ondulado como o teu cabelo natural, com os cuidados certos.';
-sizes.innerHTML=['10″','12″','14″','16″','18″','20″','22″','24″','26″','28″','30″'].map(s=>`<button class="${s===tam?'sel':''}" onclick="tam='${s}';document.querySelectorAll('.sizes button').forEach(b=>b.classList.toggle('sel',b.textContent==='${s}'))">${s}</button>`).join('');
+foto2.style.cursor='pointer';foto2.title='Ver esta foto em grande';foto2.onclick=()=>{let a=foto.src;foto.src=foto2.src;foto2.src=a;};
+sizes.innerHTML=['10″','12″','14″','16″','18″','20″','22″','24″','26″','28″','30″'].map(s=>`<button type="button" class="${s===tam?'sel':''}" data-tam="${s}">${s}</button>`).join('');
+sizes.querySelectorAll('button').forEach(b=>b.onclick=()=>{tam=b.dataset.tam;sizes.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));});
 add.onclick=()=>adicionar(p.id,tam);
-rel.innerHTML=window.produtos.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,8).map(card).join('');
+rel.innerHTML=window.produtos.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,8).map(card).join('');}
 </script></body></html>

@@ -37,7 +37,7 @@ section{padding:64px 20px 10px;max-width:1240px;margin:auto}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1240px;margin:auto;padding:50px 20px 6px}
 .cols a{position:relative;aspect-ratio:3/4;overflow:hidden;background:#111}
 .cols img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
-.cols a:hover img{transform:scale(1.05)}
+.cols a:hover img{opacity:.88}
 .cols span{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#fff;font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.18em;text-indent:.18em;text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .editorial{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;max-width:1240px;margin:60px auto 0;padding:0 20px}
 .editorial img{width:100%;height:100%;max-height:640px;object-fit:cover}
@@ -64,3 +64,39 @@ footer p{color:#a99c8a;line-height:1.7;font-size:14px;max-width:340px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease;transition-delay:var(--d,0s)}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:700px){.cols{grid-template-columns:1fr 1fr 1fr;gap:8px;padding:36px 12px 0}.cols span{font-size:12px;letter-spacing:.08em;text-indent:.08em;bottom:12px}.editorial{grid-template-columns:1fr;padding:0}.editorial .txt{padding:36px 24px}.prod{grid-template-columns:1fr;gap:24px}footer{grid-template-columns:1fr}.card{flex-basis:62vw}section{padding:48px 14px 6px}}
+
+/* ebano5 — mais animação, sem zoom nas imagens */
+.heroLine{display:block;width:0;height:1px;background:#d8b98a;margin:18px auto 14px;animation:lineGrow 1.6s .9s ease both}
+@keyframes lineGrow{to{width:min(220px,52vw)}}
+.hero h1{animation:heroName 1.8s .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroName{from{opacity:0;letter-spacing:.42em;filter:blur(8px)}to{opacity:1;letter-spacing:.22em;filter:none}}
+.scrollHint{position:absolute;left:50%;bottom:24px;width:24px;height:40px;border:1px solid rgba(255,255,255,.75);border-radius:20px;transform:translateX(-50%);z-index:2}
+.scrollHint span{display:block;width:4px;height:8px;border-radius:4px;background:#fff;margin:7px auto;animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translateY(0);opacity:1}55%{transform:translateY(13px);opacity:.25}}
+.marquee{overflow:hidden;border-block:1px solid #eee5da;padding:16px 0;background:#fff}
+.marqueeTrack{display:flex;align-items:center;gap:26px;width:max-content;white-space:nowrap;animation:marquee 28s linear infinite;font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.12em;text-transform:uppercase}
+.marqueeTrack i{color:#9a7b4f;font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.cols a{transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s}
+.cols a:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(20,18,16,.16)}
+.cols span{transition:letter-spacing .7s ease,transform .7s ease}
+.cols a:hover span{letter-spacing:.28em;transform:translateY(-4px)}
+.card{transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.card:hover{transform:translateY(-7px)}
+.card h3,.card .price,.card .meta{transition:color .35s,transform .5s}
+.card:hover h3{color:#9a7b4f}
+.sec-head h2{position:relative}
+.sec-head h2:after{content:"";display:block;width:0;height:1px;background:#9a7b4f;margin:14px auto 0;transition:width 1.2s .25s ease}
+section.in .sec-head h2:after,.sec-head.in h2:after{width:74px}
+.editorial .txt h2{animation:none}
+.btn{position:relative;overflow:hidden}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.55;cursor:wait}
+.sizes button{transition:.3s}.sizes button:hover{border-color:#9a7b4f;color:#9a7b4f}.sizes button.sel:hover{color:#fff}
+.menuBtn{transition:transform .45s,background .3s}.menuBtn:hover{transform:rotate(90deg)}
+.menuPanel a{transition:padding-left .3s,background .3s}.menuPanel a:hover{padding-left:30px}
+footer a{transition:color .3s,padding-left .3s}footer a:hover{color:#fff;padding-left:6px}
+.line button{border:1px solid #d8cbb8;background:#fff;min-width:30px;height:30px;cursor:pointer;font-family:Jost}
+.line button:hover{background:#141210;color:#fff}
+.msgOk{color:#276738}.msgErr{color:#a33}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -1,4 +1,4 @@
-const I=n=>window.IMG[n+'.jpg'];
+const I=n=>(window.IMG&&window.IMG[n+'.jpg'])||'';
 window.produtos=[
 {id:1,nome:'Prótese Lisa Orelha a Orelha 26″',cat:'Liso',preco:12950,tam:'26″',densidade:'180%',img:I('s1'),img2:I('bundles'),material:'Cabelo 100% humano, lace frontal 13×4, sem química'},
 {id:2,nome:'Cabelo Humano Liso 28″',cat:'Liso',preco:10950,tam:'28″',densidade:'200%',img:I('s2'),img2:I('x1'),material:'Cabelo 100% humano virgem, fio longo e cheio'},
